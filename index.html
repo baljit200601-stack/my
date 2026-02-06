@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Sona ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; font-family: 'Poppins', sans-serif; overflow-x: hidden; transition: background 1.5s ease; }
+        #page-wrapper { min-height: 100vh; width: 100vw; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; padding-top: 60px; box-sizing: border-box; position: relative; z-index: 5; }
+        
+        .floating-note { position: absolute; background: rgba(255, 255, 255, 0.85); padding: 8px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.2); pointer-events: none; animation: floatNote linear infinite; z-index: 100; }
+        @keyframes floatNote { 0% { transform: translateY(100vh) scale(0.8); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-20vh) scale(1.1); opacity: 0; } }
+
+        .hug-squeeze { animation: squeezeEffect 0.8s ease-in-out; }
+        @keyframes squeezeEffect { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.85, 1.05); } }
+
+        .day-title { letter-spacing: 6px; font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; text-transform: uppercase; z-index: 10; }
+        h1 { font-size: 4rem; margin: 10px 0; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1)); z-index: 10; }
+        .msg-box { background: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); margin: 15px auto; border: 2px solid white; width: 85%; max-width: 400px; z-index: 10; }
+        .msg-text { font-family: 'Great Vibes', cursive; font-size: 2rem; line-height: 1.2; margin: 0; }
+        img { border-radius: 30px; border: 8px solid white; box-shadow: 0 15px 30px rgba(0,0,0,0.15); width: 80%; max-width: 300px; margin-top: 10px; z-index: 10; }
+        
+        #love-letter { display: none; background: #fffcf2; padding: 25px; border-radius: 20px; margin: 20px auto; color: #b91c1c; font-family: 'Great Vibes', cursive; font-size: 1.6rem; line-height: 1.4; border: 2px dashed #ff4d6d; text-align: left; width: 85%; max-width: 450px; }
+        
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; width: 85%; max-width: 400px; z-index: 10; }
+        .stat-card { background: white; padding: 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .stat-card b { display: block; color: #ff4d6d; font-size: 1.2rem; }
+        .stat-card span { font-size: 0.8rem; color: #666; }
+
+        .btn-surprise { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 30px; font-weight: 600; margin-top: 15px; cursor: pointer; z-index: 110; position: relative; }
+        .timer { font-size: 2.2rem; font-weight: bold; color: #ff4d6d; margin: 20px 0; background: white; padding: 10px 20px; border-radius: 50px; box-shadow: 0 10px 20px rgba(255, 77, 109, 0.15); display: inline-block; }
+    </style>
+</head>
+<body id="bg-body" onclick="createHeartAtClick(event)">
+
+    <div id="page-wrapper"></div>
+
+    <script>
+        const events = [
+            { date: '2026-02-07', name: 'Rose Day', icon: '🌹', color: '#ff4d6d', bg: '#fff0f3', msg: 'Happpy Rose Dayyy Jaan❤️', hasImage: true, imageSrc: 'https://i.postimg.cc/TPKhNzW0/Whats-App-Image-2026-02-06-at-11-16-42-AM.jpg', notes: ["Rose 🌹", "Sona", "Love you!"] },
+            { date: '2026-02-08', name: 'Propose Day', icon: '💍', color: '#c9184a', bg: '#ffe5ec', msg: 'Ache se propose v nahi kia tha... Bewakoof Aadmi! ❤️', hasImage: true, imageSrc: 'https://i.postimg.cc/mg0Fspw0/rose.jpg', notes: ["Jaan", "Sona", "Everything"], isPropose: true },
+            { date: '2026-02-09', name: 'Chocolate Day', icon: '🎁', color: '#7b3f00', bg: '#f5ebe0', msg: 'Dairy Milk sach mein bahut pyaari thi! 🍫✨', isChocolatePage: true, notes: ["Sweetest", "Amul Memories"] },
+            { date: '2026-02-10', name: 'Teddy Day', icon: '🧸', color: '#9c6644', bg: '#ede0d4', msg: 'Dubara kab milegiii yehhh hoodieee babyyyy??? 🧸💖', hasImage: true, imageSrc: 'https://i.postimg.cc/TwYxHmSg/Whats-App-Image-2026-02-06-at-11-34-16-AM.jpg', notes: ["Cuddly Bear 🧸", "Baby", "Hoodie Love"], isTeddyPage: true },
+            { date: '2026-02-11', name: 'Promise Day', icon: '🤝', color: '#0077b6', bg: '#caf0f8', msg: 'I promise hmesha tang krungi aapko 🤝', hasImage: true, imageSrc: 'https://i.postimg.cc/RVCP6dtR/Whats-App-Image-2026-02-06-at-11-41-19-AM.jpg', notes: ["Forever", "Promise"] },
+            { date: '2026-02-12', name: 'Hug Day', icon: '🫂', color: '#ff4d6d', bg: '#fff0f3', msg: ' I need a hug, Calll me righttt nowww... missing uhhh 🫂💖', notes: ["Safe Place 🫂", "Flower Road 🌸", "Hold Me Tight"], isHugPage: true },
+            { date: '2026-02-13', name: 'Kiss Day', icon: '💋', color: '#d00000', bg: '#ffccd5', msg: 'Vese.... gitansh tha na woh jiski wjah s apko pehli kiss mili thiii... 💋', notes: ["XOXO", "Much Love","lovee uuu","muje v kiss chyiee abhii"], hasImage: true, imageSrc: 'https://i.postimg.cc/TY0fXtVg/Whats-App-Image-2026-02-06-at-12-19-19-PM.jpg', isKissPage: true },
+            { date: '2026-02-14', name: 'Valentine\'s Day', icon: '💝', color: '#ff0000', bg: '#fb6f92', msg: 'Happpy First Valentines Day Babyyy❤️', notes: ["My Valentine", "Forever Mine", "Sona ❤️"], isValentinePage: true }
+        ];
+
+        let noteInterval, emojiInterval, kissCount = 0;
+
+        function renderPage(index) {
+            const data = events[index];
+            const wrapper = document.getElementById('page-wrapper');
+            document.getElementById('bg-body').style.backgroundColor = data.bg;
+
+            let extraHTML = '';
+            if (data.isPropose) extraHTML = `<button class="btn-surprise" onclick="showSurprise('💍')">Click for Surprise! ✨</button>`;
+            if (data.isTeddyPage) extraHTML = `<button class="btn-surprise" onclick="sendTeddyHug()">Click for a Hug! 🫂</button>`;
+            if (data.isHugPage) extraHTML = `<button class="btn-surprise" onclick="triggerGrandHug()">Grand Surprise! 🫂💖</button>`;
+            if (data.isKissPage) extraHTML = `<div class="kiss-counter">Kisses Sent: <span id="k-count">${kissCount}</span></div><br><button class="btn-surprise" onclick="triggerKissRain()">Send a Kiss! 💋</button>`;
+            
+            if (data.isValentinePage) {
+                extraHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card"><b>16,416,000+</b><span>Seconds Together</span></div>
+                    <div class="stat-card"><b>Infinite</b><span>Fights & Ladayi</span></div>
+                    <div class="stat-card"><b><span id="stat-k-count">${kissCount}</span></b><span>Kisses Exchanged</span></div>
+                    <div class="stat-card"><b>Forever</b><span>Wala Promise</span></div>
+                </div>
+                <button class="btn-surprise" id="reveal-btn" onclick="startTypewriter()">Open My Letter 💌</button>
+                <div id="love-letter"></div>`;
+            }
+
+            let mediaHTML = data.isChocolatePage ? `<div id="mystery-section" onclick="openChocolateBox()" style="cursor:pointer; margin-top:20px;"><div id="box-icon" style="font-size: 6rem;">🎁</div><div id="bouquet-display" style="display: none; font-size: 5rem; animation: popUp 0.8s forwards;">🍫🌹🍫<br>💐</div></div>` : (data.hasImage ? `<img src="${data.imageSrc}" alt="Memory">` : '');
+
+            wrapper.innerHTML = `<div class="page-content">
+                <p class="day-title" style="color: ${data.color}">${data.name}</p>
+                <h1 style="color: ${data.color}">${data.icon}</h1>
+                <div class="msg-box"><p class="msg-text" style="color: ${data.color}">${data.msg}</p></div>
+                ${mediaHTML}${extraHTML}
+            </div>`;
+
+            clearInterval(noteInterval); clearInterval(emojiInterval);
+            document.querySelectorAll('.floating-note, .floating-emoji').forEach(el => el.remove());
+            noteInterval = setInterval(() => createNote(data.notes, data.color), 2000);
+            emojiInterval = setInterval(() => createEmoji(data.isHugPage ? '💖' : data.icon), 700);
+        }
+
+        function triggerGrandHug() {
+            const wrapper = document.getElementById('page-wrapper');
+            wrapper.classList.add('hug-squeeze');
+            const end = Date.now() + 3000;
+            (function rain() {
+                createEmoji('🫂'); createEmoji('💖'); createEmoji('❤️');
+                if (Date.now() < end) setTimeout(rain, 50);
+                else wrapper.classList.remove('hug-squeeze');
+            }());
+        }
+
+        function startTypewriter() {
+            const letterDiv = document.getElementById('love-letter');
+            document.getElementById('reveal-btn').style.display = 'none';
+            letterDiv.style.display = 'block';
+            const fullText = `MY dear Cutiieee Piee, My lovee, My everything...,\n\nI LOVEEEEEE YOUUUU Babyyyyy! ❤️\n\nWill uuu Beee MYY forverrr walaa valentine babyy? 💝\n\nyesss, tab aaapne khaaa thaa....I like you!!! aaj mein kehtii hun I Love You Baby!! aapka shyd kam hogya pyaar... pta nahi mera itna kese bad gyaa.... aapke sath rh kr kabhiii man hi nahi bharta... kabi aapse dur jaane ka man nahi krta... jab aapko hug krti hun whaan.. tab man krta hai bs time ruk jaayee kabiii naa badee... ese hmesha pyaar se rahein..... KHAIRRRR.... aapko toh ladna hota hai hmeshaa... PURANI JO HOGYI HUN MEIN AB...... still ...i loveee uhhh!!! muje aap pr kabi give up nahi krna.... i wanaa try my besttt to keep uh in my life forever lovee....!!\n\nchalooo ab.... Calll me right nowww...... Video Call krooo!! missing uhhh.... I love uhh!!\n\nYours Cuddly Bear 🧸❤️`;
+            let i = 0;
+            function type() {
+                if (i < fullText.length) {
+                    letterDiv.innerHTML += fullText.charAt(i) === '\n' ? '<br>' : fullText.charAt(i);
+                    i++;
+                    setTimeout(type, 40);
+                }
+            }
+            type();
+            for(let j=0; j<60; j++) setTimeout(() => createEmoji('❤️'), j * 100);
+        }
+
+        function renderCountdown(nextEvent) {
+            const wrapper = document.getElementById('page-wrapper');
+            document.getElementById('bg-body').style.backgroundColor = '#fff0f3';
+            wrapper.innerHTML = `
+                <div class="page-content">
+                    <h1 style="font-size: 5rem;">🔒</h1>
+                    <p style="font-size: 1.2rem; color: #ff4d6d; letter-spacing: 2px;">NEXT SURPRISE: <b>${nextEvent.name}</b></p>
+                    <div class="timer" id="clock">00:00:00</div>
+                    <p style="color: #888; font-style: italic;">Sabar rakho, Sona... Kuch special aa raha hai! ❤️</p>
+                </div>`;
+            
+            const timerInterval = setInterval(() => {
+                const diff = new Date(nextEvent.date + 'T00:00:00') - new Date();
+                if (diff <= 0) {
+                    clearInterval(timerInterval);
+                    location.reload();
+                }
+                const h = Math.floor(diff / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                const clock = document.getElementById('clock');
+                if(clock) clock.innerText = `${h}h ${m}m ${s}s`;
+            }, 1000);
+        }
+
+        function createHeartAtClick(e) {
+            const el = document.createElement('div');
+            el.innerHTML = '❤️'; el.style.position = 'fixed';
+            el.style.left = (e.clientX - 10) + 'px'; el.style.top = (e.clientY - 10) + 'px';
+            el.style.fontSize = '20px'; el.style.pointerEvents = 'none'; el.style.zIndex = '1500';
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.style.transition = 'all 1s ease-out';
+                el.style.transform = `translateY(-120px) scale(2) rotate(${Math.random()*40}deg)`;
+                el.style.opacity = '0';
+            }, 10);
+            setTimeout(() => el.remove(), 1000);
+        }
+
+        function triggerKissRain() { kissCount++; const countEl = document.getElementById('k-count'); if(countEl) countEl.innerText = kissCount; for(let i=0; i<30; i++) setTimeout(() => createEmoji('💋'), i * 80); }
+        function openChocolateBox() { document.getElementById('box-icon').style.display = 'none'; document.getElementById('bouquet-display').style.display = 'block'; for(let i=0; i<20; i++) setTimeout(() => createEmoji('🍫'), i * 100); }
+        function createNote(notes, color) { if (!notes || notes.length === 0) return; const note = document.createElement('div'); note.className = 'floating-note'; note.innerText = notes[Math.floor(Math.random() * notes.length)]; note.style.left = Math.random() * 80 + 5 + 'vw'; note.style.color = color; note.style.animationDuration = Math.random() * 5 + 6 + 's'; document.body.appendChild(note); setTimeout(() => note.remove(), 11000); }
+        function createEmoji(emoji) { const el = document.createElement('div'); el.className = 'floating-emoji'; el.style.position = 'absolute'; el.style.zIndex = '1'; el.innerHTML = emoji; el.style.left = Math.random() * 95 + 'vw'; el.style.fontSize = '25px'; el.style.top = '110vh'; el.style.transition = 'transform 6s linear, opacity 6s'; document.body.appendChild(el); setTimeout(() => { el.style.transform = `translateY(-120vh) rotate(${Math.random()*360}deg)`; el.style.opacity = '0'; }, 100); setTimeout(() => el.remove(), 7000); }
+        function showSurprise(icon) { alert("Sona, you are my Everything! ❤️"); for(let i=0; i<40; i++) setTimeout(() => createEmoji(icon), i * 100); }
+        function sendTeddyHug() { alert("A big virtual hug for my Cuddly Bear! 🫂🧸❤️"); for(let i=0; i<30; i++) setTimeout(() => createEmoji('🧸'), i * 100); }
+
+        const now = new Date();
+        const todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, '0') + "-" + String(now.getDate()).padStart(2, '0');
+        const todayIdx = events.findIndex(e => e.date === todayStr);
+
+        if (todayIdx !== -1) {
+            renderPage(todayIdx);
+        } else {
+            const nextEvent = events.find(e => new Date(e.date + 'T00:00:00') > now);
+            if (nextEvent) renderCountdown(nextEvent);
+            else renderPage(7); 
+        }
+    </script>
+</body>
+</html>
